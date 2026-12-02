@@ -125,8 +125,8 @@ if __name__ == "__main__":
 
         except Exception as e:
 
-            voltage_buffer.append(0)
-            current_buffer.append(0)
+            voltage_buffer.append(0.0)
+            current_buffer.append(0.0)
 
             print(
                 f"[Cell {i + 1}] "
@@ -158,12 +158,15 @@ if __name__ == "__main__":
         voltage_data = {}
         current_data = {}
 
-    send_power_sensors_info(
-        config,
-        "[Power Sensors]",
-        voltage_data,
-        current_data
-    )
+    print("voltage_data:", voltage_data)
+    print("current_data:", current_data)
+
+    # send_power_sensors_info(
+    #     config,
+    #     "[Power Sensors]",
+    #     voltage_data,
+    #     current_data
+    # )
 
     # Update config file to indicate voltage test is finished
     update_yaml_flag("activity", "voltage", 0)
