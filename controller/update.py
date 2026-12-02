@@ -125,6 +125,9 @@ if __name__ == "__main__":
 
         except Exception as e:
 
+            voltage_buffer.append(0)
+            current_buffer.append(0)
+
             print(
                 f"[Cell {i + 1}] "
                 f"{sensor_type} read error: {e}"
