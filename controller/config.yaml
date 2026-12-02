@@ -21,7 +21,6 @@ cv_load:
   c8_voltage: 0.3
   update: 0
 fixed_configurations:
-  cells: 1
   device_name: MFC02
   firmware_version: v0.0.1
   sensor_type: INA226
