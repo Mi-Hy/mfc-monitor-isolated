@@ -139,11 +139,30 @@ if __name__ == "__main__":
     print("length:", len(voltage_buffer))
 
 
+    try:
+
+        voltage_data = {
+            f"cell_{i}": voltage_buffer[i]
+            for i in range(CELLS)
+        }
+
+        current_data = {
+            f"cell_{i}": current_buffer[i]
+            for i in range(CELLS)
+        }
+
+    except IndexError as e:
+
+        print(f"Voltage buffer index error: {e}")
+
+        voltage_data = {}
+        current_data = {}
+
     send_power_sensors_info(
         config,
         "[Power Sensors]",
-        voltage_buffer,
-        current_buffer
+        voltage_data,
+        current_data
     )
 
     # Update config file to indicate voltage test is finished
