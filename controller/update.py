@@ -146,7 +146,7 @@ if __name__ == "__main__":
     try:
 
         voltage_data = {
-            f"cell_{i}": voltage_buffer[i]
+            f"cell_{i}": int(voltage_buffer[i])
             for i in range(CELLS)
         }
 
