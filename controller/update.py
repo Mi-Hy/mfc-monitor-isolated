@@ -194,33 +194,33 @@ if __name__ == "__main__":
     exit()
 
 
-        # -------------------------------------------------------------
-        # Median of the 5 voltage measurements
-        # -------------------------------------------------------------
+        # # -------------------------------------------------------------
+        # # Median of the 5 voltage measurements
+        # # -------------------------------------------------------------
 
-        if buffer_voltages:
+        # if buffer_voltages:
 
-            buffer_voltage_median = median(buffer_voltages)
+        #     buffer_voltage_median = median(buffer_voltages)
 
-            print(
-                f"[Cell {i + 1}] "
-                f"{sensor_type} 0x{ina_addresses[i]:02X} "
-                f"Buffer Voltage: "
-                f"{buffer_voltage_median:.1f} mV"
-            )
+        #     print(
+        #         f"[Cell {i + 1}] "
+        #         f"{sensor_type} 0x{ina_addresses[i]:02X} "
+        #         f"Buffer Voltage: "
+        #         f"{buffer_voltage_median:.1f} mV"
+        #     )
 
-            voltage_buffer.append(
-                int(round(buffer_voltage_median))
-            )
+        #     voltage_buffer.append(
+        #         int(round(buffer_voltage_median))
+        #     )
 
-        else:
+        # else:
 
-            print(
-                f"[Cell {i + 1}] "
-                f"Could not read {sensor_type} voltage"
-            )
+        #     print(
+        #         f"[Cell {i + 1}] "
+        #         f"Could not read {sensor_type} voltage"
+        #     )
 
-            voltage_buffer.append(0)
+        #     voltage_buffer.append(0)
 
 
 
