@@ -1,7 +1,5 @@
 import time
 from statistics import median
-
-from archive.voltages import CELLS
 import board
 from adafruit_ina219 import INA219, Gain
 
