@@ -182,9 +182,9 @@ if __name__ == "__main__":
 
         except Exception as e:
 
-
             voltage_buffer.append(0)
             current_buffer.append(0)
+            print(f"[DEBUG] Buffer lengths -> V: {len(voltage_buffer)}, I: {len(current_buffer)}")
 
             print(
                 f"[Cell {i + 1}] "
