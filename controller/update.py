@@ -136,6 +136,9 @@ if __name__ == "__main__":
     print("length:", len(voltage_buffer))
 
 
+    # Update config file to indicate voltage test is finished
+    update_yaml_flag("activity", "voltage", 0)
+
     exit()
 
 
