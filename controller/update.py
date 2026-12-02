@@ -65,12 +65,12 @@ def initialize_ina_devices(sensor_type, ina_addresses):
                     max_expected_current=0.8192
                 )
 
-                # #debug
-                print(ina.diagnostics())
-                raw = ina._read_register(0x01)
-                print(f"Raw shunt register: 0x{raw:04X}")
-                print(f"Raw shunt register: {raw:d}")
-                # print(f"Shunt voltage: {raw * 2.5e-6 * 1000:.3f} mV")
+                # # #debug
+                # print(ina.diagnostics())
+                # raw = ina._read_register(0x01)
+                # print(f"Raw shunt register: 0x{raw:04X}")
+                # print(f"Raw shunt register: {raw:d}")
+                # # print(f"Shunt voltage: {raw * 2.5e-6 * 1000:.3f} mV")
 
             else:
                 raise ValueError(f"Unsupported sensor type: {sensor_type}")
@@ -178,6 +178,10 @@ if __name__ == "__main__":
             current_buffer.append(current_ma)
 
         except Exception as e:
+
+
+            voltage_buffer.append(0)
+            current_buffer.append(0)
 
             print(
                 f"[Cell {i + 1}] "
