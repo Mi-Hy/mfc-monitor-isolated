@@ -165,12 +165,12 @@ if __name__ == "__main__":
     print("voltage_data:", voltage_data)
     print("current_data:", current_data)
 
-    # send_power_sensors_info(
-    #     config,
-    #     "[Power Sensors]",
-    #     voltage_data,
-    #     current_data
-    # )
+    send_power_sensors_info(
+        config,
+        "[Power Sensors]",
+        voltage_data,
+        current_data
+    )
 
     # Update config file to indicate voltage test is finished
     update_yaml_flag("activity", "voltage", 0)
