@@ -8,9 +8,9 @@ home_dir = os.path.expanduser("~")
 
 # for testing WINDOWS
 home_dir = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..")
+    os.path.join(os.path.dirname(__file__), "..", "..", "..")
 )
-home_dir = "/pi/home/"
+# home_dir = "/pi/home/"
 print(home_dir)
 
 # CONFIG_PATH = home_dir + "/config.yaml"
