@@ -30,7 +30,8 @@ app.secret_key = '3c6d3b49babfc5e2fdf06dc410e84f90'
 
 # PC SETTING FOR DEVELOPMENT *** TODO COMMENT OUT
 if PC_DEBUG:
-    CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
+    # CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
+    CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "..", "config.yaml")
     LOCK_PATH = CONFIG_PATH + ".lock"
 else:
 # *** RPI SETTING *** TODO UNCOMMENT
