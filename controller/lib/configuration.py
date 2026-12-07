@@ -10,10 +10,11 @@ home_dir = os.path.expanduser("~")
 home_dir = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..")
 )
-# home_dir = "/pi/home"
+home_dir = "/pi/home"
 print(home_dir)
 
-CONFIG_PATH = home_dir + "/config.yaml"
+# CONFIG_PATH = home_dir + "/config.yaml"
+CONFIG_PATH = os.path.join(home_dir, "config.yaml")
 LOCK_PATH = CONFIG_PATH + ".lock"
 
 def retrieve_yaml_file():
