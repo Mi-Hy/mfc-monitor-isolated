@@ -270,7 +270,6 @@ def main_loop():
 
     #   Load YAML config file
     config = retrieve_yaml_file()
-    print(config)
 
     #   Init auto measurement settings
     update_system_timer_settings(config["timer_settings"])
