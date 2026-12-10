@@ -268,6 +268,9 @@ def check_cv_load_settings(config):
 
 def main_loop():
 
+    #   Disable GPIO 4
+    gpio4_low()
+
     #   Load YAML config file
     config = retrieve_yaml_file()
 
