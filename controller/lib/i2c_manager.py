@@ -38,9 +38,9 @@ def connect_water_quality_sensors(bus):
     pca9548_disable(bus)
 
     # Connect water quality sensors to the I2C bus
-    gpio4_high()
+    gpio5_high()
 
 def disconnect_water_quality_sensors():
     """Disconnect water quality sensors from the I2C bus."""
     # Disconnect water quality sensors from the I2C bus
-    gpio4_low()
+    gpio5_low()

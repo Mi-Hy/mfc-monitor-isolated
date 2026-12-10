@@ -16,15 +16,15 @@
 
 import subprocess
 
-# GPIO4
-def gpio4_high():
+# GPIO5
+def gpio5_high():
     subprocess.run(
-        [ "pinctrl", "set", "4", "op", "dh"],
+        [ "pinctrl", "set", "5", "op", "dh"],
         check=True
     )
 
-def gpio4_low():
+def gpio5_low():
     subprocess.run(
-        ["pinctrl", "set", "4", "op", "dl"],
+        ["pinctrl", "set", "5", "op", "dl"],
         check=True
     )
