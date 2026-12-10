@@ -1,5 +1,5 @@
 from smbus2 import SMBus
-from lib.gpio import gpio4_high, gpio4_low
+from lib.gpio import *
 
 # PCA9548A configuratie
 I2C_BUS = 1

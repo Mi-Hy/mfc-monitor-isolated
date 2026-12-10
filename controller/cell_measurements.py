@@ -7,7 +7,7 @@ from lib.influxdb import *
 # from lib.denkovi_relay import *
 from lib.configuration import *
 
-import RPi.GPIO as GPIO
+# import RPi.GPIO as GPIO
 
 from lib.ina226 import INA226
 
