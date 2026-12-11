@@ -19,6 +19,9 @@ GPIO6_BLINK_ENABLED = True
 GPIO6_HIGH_DURATION = 0.2   # seconden AAN
 GPIO6_LOW_DURATION = 1.8    # seconden UIT
 
+gpio6_state = False  # False = LOW, True = HIGH
+gpio6_last_toggle = time.monotonic()
+
 # Booleans
 socket_server_started = False
 
@@ -269,10 +272,10 @@ def check_cv_load_settings(config):
         else:
             time.sleep(0.1)  # Sleep briefly to avoid busy waiting
 
-gpio6_state = False  # False = LOW, True = HIGH
-gpio6_last_toggle = time.monotonic()
 
 def blink():
+    global gpio6_state, gpio6_last_toggle
+
     # Non-blocking GPIO 6 blink (zonder time.sleep)
     if GPIO6_BLINK_ENABLED:
         now = time.monotonic()
