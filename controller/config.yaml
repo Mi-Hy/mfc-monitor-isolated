@@ -22,7 +22,7 @@ cv_load:
   update: 0
 fixed_configurations:
   device_name: MFC02
-  firmware_version: v1.0.0
+  firmware_version: v1.0.1
   sensor_type: INA226
 influxdb:
   bucket: mfc-data
