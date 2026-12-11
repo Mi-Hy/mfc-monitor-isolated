@@ -96,6 +96,9 @@ def debug(debug_name, string):
 
 def send_system_info(config, debug_name, temperature_data, system_data, water_quality):
 
+    print(temperature_data, system_data, water_quality)
+    print(float(temperature_data["temp"]))
+
     client = InfluxDBClient(url=config['influxdb']['url'], token=config['influxdb']['token'], org=config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
