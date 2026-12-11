@@ -212,9 +212,23 @@ def deep_update(source, overrides):
             source[key] = value
 
 def save_config(config):
+    tmp_path = CONFIG_PATH + ".tmp"
+    backup_path = CONFIG_PATH + ".bak"
     with FileLock(LOCK_PATH):
-        with open(CONFIG_PATH, 'w') as file:
-            yaml.dump(config, file)
+        if os.path.exists(CONFIG_PATH):
+            backup_tmp = backup_path + ".tmp"
+            with open(CONFIG_PATH, 'rb') as source, open(backup_tmp, 'wb') as target:
+                target.write(source.read())
+                target.flush()
+                os.fsync(target.fileno())
+            os.replace(backup_tmp, backup_path)
+
+        with open(tmp_path, 'w', encoding='utf-8') as file:
+            yaml.safe_dump(config, file, default_flow_style=False, sort_keys=False)
+            file.flush()
+            os.fsync(file.fileno())
+
+        os.replace(tmp_path, CONFIG_PATH)
 
 @app.route('/get_config', methods=['GET'])
 @requires_auth

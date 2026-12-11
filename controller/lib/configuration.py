@@ -15,17 +15,49 @@ home_dir = os.path.abspath(
 CONFIG_PATH = home_dir + "/config.yaml"
 LOCK_PATH = CONFIG_PATH + ".lock"
 
+def _fsync_directory(path):
+    directory = os.path.dirname(path) or "."
+    try:
+        if os.name == "nt":
+            return
+        descriptor = os.open(directory, os.O_RDONLY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+    except OSError:
+        pass
+
+
+def _load_yaml(path):
+    with open(path, 'r', encoding='utf-8') as file:
+        config = yaml.safe_load(file)
+    if not isinstance(config, dict):
+        raise ValueError("YAML root must be a dictionary")
+    return config
+
+
 def retrieve_yaml_file():
-    config = {}
+    backup_path = CONFIG_PATH + ".bak"
     try:
         with FileLock(LOCK_PATH):
             if os.path.exists(CONFIG_PATH):
-                with open(CONFIG_PATH, 'r') as file:
-                    config = yaml.safe_load(file) or {}
+                try:
+                    return _load_yaml(CONFIG_PATH)
+                except Exception as e:
+                    print(f"⚠️ Corrupt config, trying backup: {e}")
+
+            if os.path.exists(backup_path):
+                try:
+                    config = _load_yaml(backup_path)
+                    print("⚠️ Restored configuration from backup")
+                    return config
+                except Exception as e:
+                    print(f"⚠️ Backup config is also invalid: {e}")
     except Exception as e:
         print(f"⚠️ Error reading YAML file: {e}")
 
-    return config
+    return {}
 
 #   YAML functions
 # def update_yaml_flag(TAGlvl1, TAGlvl2, value):
@@ -51,11 +83,11 @@ def retrieve_yaml_file():
 
 def update_yaml_flag(TAGlvl1, TAGlvl2, value):
     tmp_path = CONFIG_PATH + ".tmp"
+    backup_path = CONFIG_PATH + ".bak"
     try:
         with FileLock(LOCK_PATH):
             if os.path.exists(CONFIG_PATH):
-                with open(CONFIG_PATH, 'r', encoding='utf-8') as f:
-                    config = yaml.safe_load(f) or {}
+                config = _load_yaml(CONFIG_PATH)
             else:
                 config = {}
 
@@ -69,15 +101,25 @@ def update_yaml_flag(TAGlvl1, TAGlvl2, value):
                 f.flush()
                 os.fsync(f.fileno())
 
+            backup_tmp = backup_path + ".tmp"
+            if os.path.exists(CONFIG_PATH):
+                with open(CONFIG_PATH, 'rb') as source, open(backup_tmp, 'wb') as target:
+                    target.write(source.read())
+                    target.flush()
+                    os.fsync(target.fileno())
+                os.replace(backup_tmp, backup_path)
+
             os.replace(tmp_path, CONFIG_PATH)
+            _fsync_directory(CONFIG_PATH)
 
     except Exception as e:
         print(f"⚠️ Failed to update config: {e}")
-        if os.path.exists(tmp_path):
-            try:
-                os.remove(tmp_path)
-            except OSError:
-                pass
+        for path in (tmp_path, backup_path + ".tmp"):
+            if os.path.exists(path):
+                try:
+                    os.remove(path)
+                except OSError:
+                    pass
 
 
 #   Function to check if any other script is running
