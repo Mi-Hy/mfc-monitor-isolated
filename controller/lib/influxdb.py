@@ -160,6 +160,7 @@ def send_power_sensors_info(config, debug_name, voltage_data, current_data):
         )
         points.append(point)
 
+    print("points:", points)
 
     # Write data in batch
     try:

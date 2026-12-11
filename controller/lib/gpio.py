@@ -28,3 +28,16 @@ def gpio5_low():
         ["pinctrl", "set", "5", "op", "dl"],
         check=True
     )
+
+# GPIO6
+def gpio6_high():
+    subprocess.run(
+        [ "pinctrl", "set", "6", "op", "dh"],
+        check=True
+    )
+
+def gpio6_low():
+    subprocess.run(
+        ["pinctrl", "set", "6", "op", "dl"],
+        check=True
+    )

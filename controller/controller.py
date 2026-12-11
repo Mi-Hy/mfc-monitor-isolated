@@ -15,6 +15,13 @@ import socket
 import threading
 import json
 
+GPIO6_BLINK_ENABLED = True
+GPIO6_HIGH_DURATION = 0.2   # seconden AAN
+GPIO6_LOW_DURATION = 1.8    # seconden UIT
+
+gpio6_state = False  # False = LOW, True = HIGH
+gpio6_last_toggle = time.monotonic()
+
 # Booleans
 socket_server_started = False
 
@@ -265,11 +272,25 @@ def check_cv_load_settings(config):
         else:
             time.sleep(0.1)  # Sleep briefly to avoid busy waiting
 
+def blink():
+    # Non-blocking GPIO 6 blink (zonder time.sleep)
+    if GPIO6_BLINK_ENABLED:
+        now = time.monotonic()
+        interval = GPIO6_HIGH_DURATION if gpio6_state else GPIO6_LOW_DURATION
+        if (now - gpio6_last_toggle) >= interval:
+            gpio6_last_toggle = now
+            if gpio6_state:
+                gpio6_low()
+                gpio6_state = False
+            else:
+                gpio6_high()
+                gpio6_state = True
 
 def main_loop():
 
     #   Disable GPIO 5
     gpio5_low()
+    gpio6_low()
 
     #   Load YAML config file
     config = retrieve_yaml_file()
@@ -299,6 +320,8 @@ def main_loop():
         # time.sleep(10)
 
         time.sleep(0.1)
+
+        blink()
 
         #   Load YAML config file
         config = retrieve_yaml_file()
