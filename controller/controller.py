@@ -275,13 +275,13 @@ def blink(state, last_toggle):
         now = time.monotonic()
         interval = GPIO6_HIGH_DURATION if state else GPIO6_LOW_DURATION
         if (now - last_toggle) >= interval:
-            gpio6_last_toggle = now
-            if gpio6_state:
+            last_toggle = now
+            if state:
                 gpio6_low()
-                gpio6_state = False
+                state = False
             else:
                 gpio6_high()
-                gpio6_state = True
+                state = True
 
 def main_loop():
 
