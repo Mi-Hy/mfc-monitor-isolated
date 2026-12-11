@@ -29,25 +29,56 @@ def retrieve_yaml_file():
     return config
 
 #   YAML functions
+# def update_yaml_flag(TAGlvl1, TAGlvl2, value):
+#     try:
+#         with FileLock(LOCK_PATH):
+#             with open(CONFIG_PATH, 'r') as f:
+#                 config = yaml.safe_load(f) or {}
+
+#             # Check of de eerste en tweede tag bestaan
+#             if TAGlvl1 not in config or TAGlvl2 not in config[TAGlvl1]:
+#                 raise KeyError(f"'{TAGlvl1}' or '{TAGlvl2}' not found in config")
+
+#             # Pas de waarde aan
+#             config[TAGlvl1][TAGlvl2] = value
+
+#             # Schrijf het bestand terug
+#             with open(CONFIG_PATH, 'w') as f:
+#                 yaml.safe_dump(config, f, default_flow_style=False)
+
+#     except Exception as e:
+#         print(f"⚠️ Failed to update config: {e}")
+
+
 def update_yaml_flag(TAGlvl1, TAGlvl2, value):
+    tmp_path = CONFIG_PATH + ".tmp"
     try:
         with FileLock(LOCK_PATH):
-            with open(CONFIG_PATH, 'r') as f:
-                config = yaml.safe_load(f) or {}
+            if os.path.exists(CONFIG_PATH):
+                with open(CONFIG_PATH, 'r', encoding='utf-8') as f:
+                    config = yaml.safe_load(f) or {}
+            else:
+                config = {}
 
-            # Check of de eerste en tweede tag bestaan
             if TAGlvl1 not in config or TAGlvl2 not in config[TAGlvl1]:
                 raise KeyError(f"'{TAGlvl1}' or '{TAGlvl2}' not found in config")
 
-            # Pas de waarde aan
             config[TAGlvl1][TAGlvl2] = value
 
-            # Schrijf het bestand terug
-            with open(CONFIG_PATH, 'w') as f:
-                yaml.safe_dump(config, f, default_flow_style=False)
+            with open(tmp_path, 'w', encoding='utf-8') as f:
+                yaml.safe_dump(config, f, default_flow_style=False, sort_keys=False)
+                f.flush()
+                os.fsync(f.fileno())
+
+            os.replace(tmp_path, CONFIG_PATH)
 
     except Exception as e:
         print(f"⚠️ Failed to update config: {e}")
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
 
 
 #   Function to check if any other script is running

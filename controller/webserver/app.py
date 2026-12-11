@@ -144,30 +144,65 @@ def video_feed():
 @app.route('/save_config', methods=['POST'])
 @requires_auth
 def save_config():
-    data = request.json  # De nieuwe data van de POST request
-    print(data)
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"status": "error", "message": "Invalid JSON object."}), 400
+
+    tmp_path = CONFIG_PATH + ".tmp"
 
     try:
-        # Lees de bestaande configuratie uit het YAML-bestand
-        try:
-            with FileLock(LOCK_PATH):
-                with open(CONFIG_PATH, 'r') as file:
+        with FileLock(LOCK_PATH, timeout=10):
+            if os.path.exists(CONFIG_PATH):
+                with open(CONFIG_PATH, "r", encoding="utf-8") as file:
                     current_config = yaml.safe_load(file) or {}
-        except FileNotFoundError:
-            current_config = {}
+            else:
+                current_config = {}
 
-        # Gebruik de deep_update-functie i.p.v. .update()
-        deep_update(current_config, data)
+            deep_update(current_config, data)
 
-        # Schrijf de gecombineerde configuratie terug naar het bestand
-        with FileLock(LOCK_PATH):
-            with open(CONFIG_PATH, 'w') as file:
-                yaml.dump(current_config, file)
+            with open(tmp_path, "w", encoding="utf-8") as file:
+                yaml.safe_dump(current_config, file, default_flow_style=False, sort_keys=False)
+                file.flush()
+                os.fsync(file.fileno())
+
+            os.replace(tmp_path, CONFIG_PATH)
 
         return jsonify({"status": "success", "message": "Config saved."})
-    
+
     except Exception as e:
-        return jsonify({"status": "error", "message": str(e)})
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+        return jsonify({"status": "error", "message": str(e)}), 500
+# def save_config():
+#     data = request.json  # De nieuwe data van de POST request
+#     print(data)
+
+#     try:
+#         # Lees de bestaande configuratie uit het YAML-bestand
+#         try:
+#             with FileLock(LOCK_PATH):
+#                 with open(CONFIG_PATH, 'r') as file:
+#                     current_config = yaml.safe_load(file) or {}
+#         except FileNotFoundError:
+#             current_config = {}
+
+#         # Gebruik de deep_update-functie i.p.v. .update()
+#         deep_update(current_config, data)
+
+#         # Schrijf de gecombineerde configuratie terug naar het bestand
+#         with FileLock(LOCK_PATH):
+#             with open(CONFIG_PATH, 'w') as file:
+#                 yaml.dump(current_config, file)
+
+#         return jsonify({"status": "success", "message": "Config saved."})
+    
+#     except Exception as e:
+#         return jsonify({"status": "error", "message": str(e)})
+
+
 
 def deep_update(source, overrides):
     for key, value in overrides.items():
