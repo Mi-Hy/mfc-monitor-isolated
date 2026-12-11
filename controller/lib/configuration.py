@@ -11,7 +11,6 @@ home_dir = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..", "..")
     # os.path.join(os.path.dirname(__file__), "..")
 )
-print(home_dir)
 
 CONFIG_PATH = home_dir + "/config.yaml"
 LOCK_PATH = CONFIG_PATH + ".lock"
