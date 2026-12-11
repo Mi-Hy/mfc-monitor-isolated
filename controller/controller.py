@@ -269,19 +269,22 @@ def check_cv_load_settings(config):
         else:
             time.sleep(0.1)  # Sleep briefly to avoid busy waiting
 
-def blink(state, last_toggle):
+gpio6_state = False  # False = LOW, True = HIGH
+gpio6_last_toggle = time.monotonic()
+
+def blink():
     # Non-blocking GPIO 6 blink (zonder time.sleep)
     if GPIO6_BLINK_ENABLED:
         now = time.monotonic()
-        interval = GPIO6_HIGH_DURATION if state else GPIO6_LOW_DURATION
-        if (now - last_toggle) >= interval:
-            last_toggle = now
-            if state:
+        interval = GPIO6_HIGH_DURATION if gpio6_state else GPIO6_LOW_DURATION
+        if (now - gpio6_last_toggle) >= interval:
+            gpio6_last_toggle = now
+            if gpio6_state:
                 gpio6_low()
-                state = False
+                gpio6_state = False
             else:
                 gpio6_high()
-                state = True
+                gpio6_state = True
 
 def main_loop():
 
@@ -310,9 +313,6 @@ def main_loop():
     #   Do first an update of the automations
     update_automations(config)
 
-    gpio6_state = False  # False = LOW, True = HIGH
-    gpio6_last_toggle = time.monotonic()
-
     while 1:
         # print(f"System remaining time: {system_scheduler.get_remaining_time()}")
         # print(f"Voltage remaining time: {voltage_scheduler.get_remaining_time()}")
@@ -321,7 +321,7 @@ def main_loop():
 
         time.sleep(0.1)
 
-        blink(gpio6_state, gpio6_last_toggle)
+        blink()
 
         #   Load YAML config file
         config = retrieve_yaml_file()
