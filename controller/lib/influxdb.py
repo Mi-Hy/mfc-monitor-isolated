@@ -103,7 +103,7 @@ def send_system_info(config, debug_name, temperature_data, system_data, water_qu
 
     influxdb_config = retrieve_influxdb_config()
     
-    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['token'], org=influxdb_config['influxdb']['org'])
+    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['write-token'], org=influxdb_config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
 
@@ -151,7 +151,7 @@ def send_power_sensors_info(config, debug_name, voltage_data, current_data):
 
     print("InfluxDB Config:", influxdb_config)
 
-    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['token'], org=influxdb_config['influxdb']['org'])
+    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['write-token'], org=influxdb_config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
 
@@ -186,7 +186,7 @@ def send_power_sensors_info(config, debug_name, voltage_data, current_data):
 def send_voltage_info(config, debug_name, voltage_data):
 
     influxdb_config = retrieve_influxdb_config()
-    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['token'], org=influxdb_config['influxdb']['org'])
+    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['write-token'], org=influxdb_config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
 
@@ -220,7 +220,7 @@ def send_voltage_info(config, debug_name, voltage_data):
 def send_load_info(config, debug_name, load_data, target_load, cell_index):
 
     influxdb_config = retrieve_influxdb_config()
-    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['token'], org=influxdb_config['influxdb']['org'])
+    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['write-token'], org=influxdb_config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
 
