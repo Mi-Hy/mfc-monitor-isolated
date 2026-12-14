@@ -24,12 +24,6 @@ fixed_configurations:
   device_name: MFC02
   firmware_version: v1.0.1
   sensor_type: INA226
-influxdb:
-  bucket: mfc-data
-  org: Dramco
-  read-token: XmwKq3OpJc_0iIVacO2Hr4RElQmyUuVXGCzHGYLV7KDuGcdwwjmhlcgyob-HruaaLYfuHYHE4c7i4vhoSQtsiw==
-  token: 5Ivo3RqurDOrJIswBwJcOAbCOOWmQjGAw-0mRcIlMIWADTHh-eNS-gKmR1R1e9vb54hmq6-ICHd5J0JlpkSVBg==
-  url: https://influxdb.dramcoserver.be/
 measurement_mode:
   device_mode: individual
 sensor_configurations:
