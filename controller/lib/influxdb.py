@@ -7,6 +7,8 @@ import re
 import shutil
 import glob
 
+from lib.configuration import retrieve_influxdb_config
+
 # from configuration import *
 
 # Directory with latest results
@@ -99,7 +101,9 @@ def send_system_info(config, debug_name, temperature_data, system_data, water_qu
     print(temperature_data, system_data, water_quality)
     print(float(temperature_data["temp"]))
 
-    client = InfluxDBClient(url=config['influxdb']['url'], token=config['influxdb']['token'], org=config['influxdb']['org'])
+    influxdb_config = retrieve_influxdb_config()
+    
+    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['token'], org=influxdb_config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
 
@@ -131,7 +135,7 @@ def send_system_info(config, debug_name, temperature_data, system_data, water_qu
     print(point)
     # Write data in batch
     try:
-        write_api.write(bucket=config['influxdb']['bucket'], org=config['influxdb']['org'], record=point)
+        write_api.write(bucket=influxdb_config['influxdb']['bucket'], org=influxdb_config['influxdb']['org'], record=point)
         debug(debug_name, f"✓ System data sended.")
     except Exception as e:
         debug(debug_name, f"[Warning] Could not write to InfluxDB: {e}")
@@ -143,7 +147,9 @@ def send_system_info(config, debug_name, temperature_data, system_data, water_qu
 
 def send_power_sensors_info(config, debug_name, voltage_data, current_data):
 
-    client = InfluxDBClient(url=config['influxdb']['url'], token=config['influxdb']['token'], org=config['influxdb']['org'])
+    influxdb_config = retrieve_influxdb_config()
+
+    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['token'], org=influxdb_config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
 
@@ -165,7 +171,7 @@ def send_power_sensors_info(config, debug_name, voltage_data, current_data):
 
     # Write data in batch
     try:
-        write_api.write(bucket=config['influxdb']['bucket'], org=config['influxdb']['org'], record=points)
+        write_api.write(bucket=influxdb_config['influxdb']['bucket'], org=influxdb_config['influxdb']['org'], record=points)
         debug(debug_name, f"✓ System data sended.")
     except Exception as e:
         debug(debug_name, f"[Warning] Could not write to InfluxDB: {e}")
@@ -177,7 +183,8 @@ def send_power_sensors_info(config, debug_name, voltage_data, current_data):
 
 def send_voltage_info(config, debug_name, voltage_data):
 
-    client = InfluxDBClient(url=config['influxdb']['url'], token=config['influxdb']['token'], org=config['influxdb']['org'])
+    influxdb_config = retrieve_influxdb_config()
+    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['token'], org=influxdb_config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
 
@@ -198,7 +205,7 @@ def send_voltage_info(config, debug_name, voltage_data):
 
     # Write data in batch
     try:
-        write_api.write(bucket=config['influxdb']['bucket'], org=config['influxdb']['org'], record=points)
+        write_api.write(bucket=influxdb_config['influxdb']['bucket'], org=influxdb_config['influxdb']['org'], record=points)
         debug(debug_name, f"✓ System data sended.")
     except Exception as e:
         debug(debug_name, f"[Warning] Could not write to InfluxDB: {e}")
@@ -210,7 +217,8 @@ def send_voltage_info(config, debug_name, voltage_data):
 
 def send_load_info(config, debug_name, load_data, target_load, cell_index):
 
-    client = InfluxDBClient(url=config['influxdb']['url'], token=config['influxdb']['token'], org=config['influxdb']['org'])
+    influxdb_config = retrieve_influxdb_config()
+    client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['token'], org=influxdb_config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
 
@@ -231,7 +239,7 @@ def send_load_info(config, debug_name, load_data, target_load, cell_index):
 
     # Write data in batch
     try:
-        write_api.write(bucket=config['influxdb']['bucket'], org=config['influxdb']['org'], record=point)
+        write_api.write(bucket=influxdb_config['influxdb']['bucket'], org=influxdb_config['influxdb']['org'], record=point)
         debug(debug_name, f"✓ System data sended.")
     except Exception as e:
         debug(debug_name, f"[Warning] Could not write to InfluxDB: {e}")

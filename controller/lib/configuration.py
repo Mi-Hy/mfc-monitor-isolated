@@ -59,6 +59,29 @@ def retrieve_yaml_file():
 
     return {}
 
+
+def retrieve_influxdb_config():
+    backup_path = "influxdb.yaml" + ".bak"
+    try:
+        with FileLock("influxdb.yaml.lock"):
+            if os.path.exists("influxdb.yaml"):
+                try:
+                    return _load_yaml("influxdb.yaml")
+                except Exception as e:
+                    print(f"⚠️ Corrupt config, trying backup: {e}")
+
+            if os.path.exists(backup_path):
+                try:
+                    config = _load_yaml(backup_path)
+                    print("⚠️ Restored configuration from backup")
+                    return config
+                except Exception as e:
+                    print(f"⚠️ Backup config is also invalid: {e}")
+    except Exception as e:
+        print(f"⚠️ Error reading YAML file: {e}")
+
+    return {}
+
 #   YAML functions
 # def update_yaml_flag(TAGlvl1, TAGlvl2, value):
 #     try:
