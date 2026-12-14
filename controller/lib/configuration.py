@@ -12,6 +12,11 @@ home_dir = os.path.abspath(
     # os.path.join(os.path.dirname(__file__), "..")
 )
 
+controller_dir = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..")
+    # os.path.join(os.path.dirname(__file__), "..")
+)
+
 CONFIG_PATH = home_dir + "/config.yaml"
 LOCK_PATH = CONFIG_PATH + ".lock"
 
@@ -61,12 +66,12 @@ def retrieve_yaml_file():
 
 
 def retrieve_influxdb_config():
-    backup_path = "influxdb.yaml" + ".bak"
+    backup_path = controller_dir + "/influxdb.yaml" + ".bak"
     try:
-        with FileLock("influxdb.yaml.lock"):
-            if os.path.exists("influxdb.yaml"):
+        with FileLock(controller_dir + "/influxdb.yaml.lock"):
+            if os.path.exists(controller_dir + "/influxdb.yaml"):
                 try:
-                    return _load_yaml("influxdb.yaml")
+                    return _load_yaml(controller_dir + "/influxdb.yaml")
                 except Exception as e:
                     print(f"⚠️ Corrupt config, trying backup: {e}")
 
