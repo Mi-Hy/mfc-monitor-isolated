@@ -149,6 +149,8 @@ def send_power_sensors_info(config, debug_name, voltage_data, current_data):
 
     influxdb_config = retrieve_influxdb_config()
 
+    print("InfluxDB Config:", influxdb_config)
+
     client = InfluxDBClient(url=influxdb_config['influxdb']['url'], token=influxdb_config['influxdb']['token'], org=influxdb_config['influxdb']['org'])
 
     write_api = client.write_api(write_options=SYNCHRONOUS)
