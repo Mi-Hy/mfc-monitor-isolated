@@ -63,8 +63,8 @@ sudo python3 -m pip install adafruit-circuitpython-mcp4725 --break-system-packag
 ### 7️⃣ Test all individual scripts
 Create `influxdb.yaml` with write tokens
 1. Test `system.py`
-2. Test `voltages.py`
-3. Test `load.py`
+2. Test `cell_measurements.py`
+3. Test ---
 4. Test `controller.py`
 5. Run services
 	1. Copy service files to systemd:
