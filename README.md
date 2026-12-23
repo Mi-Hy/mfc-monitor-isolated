@@ -61,6 +61,7 @@ sudo python3 -m pip install pyserial --break-system-packages
 sudo python3 -m pip install adafruit-circuitpython-mcp4725 --break-system-packages
 ``` 
 ### 7️⃣ Test all individual scripts
+Create `influxdb.yaml` with write tokens
 1. Test `system.py`
 2. Test `voltages.py`
 3. Test `load.py`
