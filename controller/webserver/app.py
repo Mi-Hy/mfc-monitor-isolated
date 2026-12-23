@@ -77,10 +77,18 @@ def index():
     return render_template('index7.html', config=config)
 
 
+# camera = cv2.VideoCapture(0, cv2.CAP_V4L2)
+
+# camera.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+# camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 960)
+# camera.set(cv2.CAP_PROP_FPS, 15)
+
 camera = cv2.VideoCapture(0, cv2.CAP_V4L2)
 
+fourcc = cv2.VideoWriter_fourcc(*'MJPG')
+camera.set(cv2.CAP_PROP_FOURCC, fourcc)
 camera.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
-camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 960)
+camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 camera.set(cv2.CAP_PROP_FPS, 15)
 
 
