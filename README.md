@@ -59,6 +59,7 @@ sudo python3 -m pip install flask --break-system-packages
 sudo python3 -m pip install psutil --break-system-packages
 sudo python3 -m pip install pyserial --break-system-packages
 sudo python3 -m pip install adafruit-circuitpython-mcp4725 --break-system-packages
+sudo python3 -m pip install adafruit-circuitpython-ina219 --break-system-packages
 ``` 
 ### 7️⃣ Test all individual scripts
 Create `influxdb.yaml` with write tokens
